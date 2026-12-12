@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script defer src="niar-popup.js?v=1"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#9b3039">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>For Niar</title>
+<style>
+:root{--ink:#29251f;--muted:#625746;--pine:#344638;--cream:#fffcf4;--line:#e3d7c1}
+*{box-sizing:border-box}body{isolation:isolate;margin:0;background:radial-gradient(ellipse at 7% 9%,#dd6470 0,transparent 62%),radial-gradient(ellipse at 100% 93%,#701b29 0,transparent 60%),#9b3039;color:var(--ink);font:16px/1.55 system-ui,sans-serif;min-height:100svh;display:grid;justify-items:center;align-items:center;padding:clamp(12px,4vw,45px) clamp(12px,4vw,36px)}
+.card{isolation:isolate;background:var(--cream);width:min(100%,760px);position:relative;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 60px #5d473218;padding:clamp(19px,4vw,31px) clamp(15px,5vw,45px) clamp(19px,4vw,29px);text-align:center;overflow:hidden}
+.card::after{content:"";position:absolute;inset:8px;border:1px solid #e8ddca;border-radius:17px;pointer-events:none;z-index:-1}
+.kicker,.footer{font-weight:650;font-size:10px;color:var(--muted);letter-spacing:.22em;text-transform:uppercase;margin:0;line-height:1.4}
+.kicker{display:flex;align-items:center;justify-content:center;gap:9px}.kicker svg{color:#96652e;flex:none}
+h1{font:italic normal clamp(50px,11vw,76px)/.99 Georgia,serif;letter-spacing:-.075em;margin:4px 0 clamp(11px,2vw,16px);padding-right:.08em}
+.art{margin:0 auto;width:min(100%,345px);position:relative;padding:5px;border:1px solid var(--line);border-radius:48% 48% 13px 13px / 15% 15% 13px 13px;background:#f6eddb}
+.art img{display:block;width:100%;height:auto;border-radius:inherit;aspect-ratio:797/798}
+.note{margin:clamp(13px,2vw,17px) auto 0;max-width:38ch;font:clamp(16px,2.3vw,19px)/1.48 Georgia,serif;text-wrap:pretty}.note strong{display:block;margin-top:7px;font-weight:normal;color:var(--pine);font-style:italic}
+.controls{position:relative;margin-top:13px;display:flex;align-items:center;justify-content:center}
+button{font:650 13px/1.1 system-ui,sans-serif;color:#fffef8;background:var(--pine);border:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;padding:0 18px;border-radius:50px;cursor:pointer;transition:background .2s,transform .2s;touch-action:manipulation}button:hover{background:#425944;transform:translateY(-1px)}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #99692d;outline-offset:4px}button svg{color:#ffdb8b;flex:none}
+.footer{margin-top:13px;font-size:9px;min-height:1.4em;letter-spacing:.17em}.footer::before,.footer::after{content:"·";padding:0 7px;color:#99692d}
+.corner{position:absolute;font-size:26px;color:#ad7e46;line-height:1;left:13%;top:39%;opacity:.67}.corner.r{left:auto;right:13%;top:49%;font-size:18px}
+#party{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.piece{position:absolute;top:-26px;left:var(--left);width:var(--size);height:var(--size);color:var(--color);animation:fall var(--dur) var(--delay) cubic-bezier(.2,.58,.55,.93) both;will-change:transform,opacity;font:var(--size)/1 Arial,sans-serif}.piece.confetti{background:currentColor;border-radius:2px;width:calc(var(--size)*.47);height:calc(var(--size)*.8)}.piece.heart{filter:drop-shadow(0 1px 0 #fff9)}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}78%{opacity:1}100%{opacity:0;transform:translate(var(--drift),calc(100vh + 45px)) rotate(var(--turn))}}
+#floaters{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.floater{position:absolute;bottom:-52px;left:var(--x);color:#ffe0ce;font:var(--s)/1 Georgia,serif;animation:float-up var(--t) var(--d) linear infinite;opacity:0;will-change:transform}
+@keyframes float-up{0%{opacity:0;transform:translate(0,0) rotate(-14deg)}14%,79%{opacity:.32}100%{opacity:0;transform:translate(var(--f),calc(-100svh - 90px)) rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.floater{animation:none;opacity:.19;bottom:var(--y)}}
+@keyframes arrival{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card{animation:arrival .65s ease-out both}
+@media(min-width:601px){body{padding-block:28px}.art{width:min(100%,328px)}.note{max-width:43ch}}
+@media(max-width:600px){.corner{display:none}.kicker,.footer{letter-spacing:.15em}}
+@media(prefers-reduced-motion:reduce){.card,button,.piece{animation:none;transition:none}button:hover,button:active{transform:none}.piece{opacity:1;top:var(--static-top)}}
+</style>
+</head>
+<body>
+<script src="niar-opening.js?v=1"></script>
+  <div id="floaters" aria-hidden="true"></div>
+<main class="card" aria-labelledby="name">
+  <p class="kicker"><svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 0c.8 6.5 3.5 9.2 10 10-6.5.8-9.2 3.5-10 10C9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0Z"/></svg> A little note for a friend</p>
+  <h1 id="name">Niar</h1>
+  <span class="corner" aria-hidden="true">✧</span><span class="corner r" aria-hidden="true">✦</span>
+  <figure class="art"><img src="niar-dog.png" alt="An illustration of a fluffy little dog sitting by lantern light at dusk." width="1024" height="1024"></figure>
+  <p class="note">Just a little note to say how nice you are. Being around you makes any day lighter. I hope today gives you back even half of the kindness you give everyone else.<strong>Have a wonderful day!</strong></p>
+  <div class="controls"><button type="button" id="celebrate"><svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 0c.8 6.5 3.5 9.2 10 10-6.5.8-9.2 3.5-10 10C9.2 13.5 6.5 10.8 0 10 6.5 9.2 9.2 6.5 10 0Z"/></svg> A little confetti</button></div>
+  <p class="footer" id="status" aria-live="polite">For a good friend</p>
+</main>
+<div id="party" aria-hidden="true"></div>
+<script>
+const floaters=document.getElementById('floaters');
+for(let i=0;i<28;i++){
+ const el=document.createElement('span');el.className='floater';el.textContent=i%3===0?'♡':'♥';const t=7+(i%7)*.8;
+ const css={'--x':`${((i*83+4)%101)}%`,'--s':`${15+(i*11)%32}px`,'--t':`${t}s`,'--d':`${-t*((i*37+21)%101)/101}s`,'--f':`${(i%2?1:-1)*(22+i%7*7)}px`,'--y':`${4+i*23%92}%`};for(const key in css)el.style.setProperty(key,css[key]);floaters.append(el);
+}
+const party=document.getElementById('party'),status=document.getElementById('status'),button=document.getElementById('celebrate');
+let clearParty;const colors=['#e1a43c','#f6d267','#886b9c','#6c916d','#42786c','#e3a188'];
+button.addEventListener('click',()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const frag=document.createDocumentFragment(),count=reduce?14:86; clearTimeout(clearParty);for(let i=0;i<count;i++){
+ const part=document.createElement('i'),heart=i%5===0;part.className='piece '+(heart?'heart':'confetti');if(heart)part.textContent='♥';const unit=(i+.5)/count;
+ const rules={'--left':`${unit*99+(Math.random()-.5)*2}%`,'--size':`${heart?19+Math.random()*11:8+Math.random()*11}px`,'--color':colors[i%colors.length],'--delay':`${i%3===0?0:Math.random()*.36}s`,'--dur':`${1.5+Math.random()*.8}s`,'--turn':`${(Math.random()-.5)*700}deg`,'--drift':`${(Math.random()-.5)*150}px`,'--static-top':`${7+(i%3)*5}%`};for(const key in rules)part.style.setProperty(key,rules[key]);frag.append(part);
+}party.replaceChildren(frag);status.textContent='Here’s to friendship!';clearParty=setTimeout(()=>party.replaceChildren(),reduce?1900:2800);});
+</script>
+</body>
+</html>
